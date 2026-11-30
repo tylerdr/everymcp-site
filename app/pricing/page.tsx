@@ -33,11 +33,11 @@ const tiers = [
   },
   {
     name: "Sponsor",
-    price: "Custom",
-    period: "",
-    description: "Human coordinated placement for tools and services that fit the directory.",
-    features: ["Featured placement in directory", "Logo + link in header or footer", "Dedicated sponsor spotlight", "Monthly reach report"],
-    cta: { label: "View sponsor options", href: "/sponsor", primary: false },
+    price: "From $500",
+    period: "one time",
+    description: "Propose one placement alongside a relevant category or comparison. Page, dates, inventory and fee require approval.",
+    features: ["Placement labeled Sponsored", "Approved product description and link", "Public page URL and dated screenshot"],
+    cta: { label: "View the sponsor brief", href: "/sponsor", primary: false },
     selfServe: false
   }
 ];

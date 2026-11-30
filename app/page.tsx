@@ -7,7 +7,9 @@ import { McpCard } from "@/components/McpCard";
 import { categories } from "@/data/categories";
 import { catalogTrust } from "@/lib/catalog-trust";
 import { featuredMcps, mcps } from "@/lib/mcps";
-import { isStripeCheckoutConfigured } from "@/lib/stripe-config";
+import { isStarterKitAvailable } from "@/lib/starter-kit-availability";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   alternates: {
@@ -15,8 +17,8 @@ export const metadata: Metadata = {
   }
 };
 
-export default function Home() {
-  const checkoutConfigured = isStripeCheckoutConfigured();
+export default async function Home() {
+  const kitAvailable = await isStarterKitAvailable();
 
   return (
     <>
@@ -57,7 +59,7 @@ export default function Home() {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
             <p className="text-3xl font-extrabold text-ink">$49</p>
-            <p className="mt-1 text-sm text-slate-600">Starter kit, downloaded after a successful checkout return</p>
+            <p className="mt-1 text-sm text-slate-600">{kitAvailable ? "One-time starter kit with download after verified payment" : "One-time starter kit · checkout temporarily closed"}</p>
           </div>
         </div>
       </section>
@@ -101,7 +103,7 @@ export default function Home() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky">Self-serve starter kit</p>
             <h2 className="mt-3 text-3xl font-extrabold text-ink">Start with an MCP integration plan</h2>
             <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">
-              Get a practical workflow, permission, and rollout packet immediately after payment. If you need help choosing a stack first, use the free planner before you buy.
+              Use the free planner to choose a stack, then preview the kit’s workflow, permission, and rollout worksheets.
             </p>
             <ul className="mt-6 space-y-2 text-sm text-slate-700">
               <li>• Workflow definition worksheet</li>
@@ -116,10 +118,10 @@ export default function Home() {
                 Build my free stack
               </Link>
               <Link
-                href="/pricing#starter-kit"
+                href={kitAvailable ? "/pricing#starter-kit" : "/pricing#kit-preview"}
                 className="inline-flex rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white transition hover:bg-sky"
               >
-                {checkoutConfigured ? "Get the $49 starter kit" : "Review the $49 starter kit"}
+                {kitAvailable ? "Get the $49 starter kit" : "Read the starter kit sample"}
               </Link>
               <Link
                 href="/services"

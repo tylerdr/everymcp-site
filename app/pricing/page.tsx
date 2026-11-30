@@ -4,7 +4,7 @@ import { getMcpBySlug } from "@/lib/mcps";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { isStackGoalId } from "@/lib/stack-planner";
 import { getStarterBinding } from "@/lib/recovery/binding";
-import { buildStarterKit } from "@/lib/starter-kit";
+import { buildStarterKitSample } from "@/lib/starter-kit";
 
 export const metadata: Metadata = {
   title: "Pricing — EveryMCP",
@@ -58,7 +58,7 @@ export default async function PricingPage({ searchParams }: PricingPageProps) {
   const listing = requestedSource === "listing" && requestedListing && getMcpBySlug(requestedListing) ? requestedListing : undefined;
   const source = requestedSource === "stack-planner" || requestedSource === "listing" ? requestedSource : undefined;
   const goal = source === "stack-planner" && isStackGoalId(requestedGoal) ? requestedGoal : undefined;
-  const packetPreview = buildStarterKit(goal).split("## 5. Boundary and rollout record\n")[1].split("## 6.")[0].trim();
+  const packetPreview = buildStarterKitSample(goal ?? "research");
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pb-16 pt-12 sm:px-6">
@@ -122,7 +122,10 @@ export default async function PricingPage({ searchParams }: PricingPageProps) {
       <section aria-labelledby="kit-preview" className="mt-12 rounded-3xl border border-border bg-background p-8 text-foreground">
         <h2 id="kit-preview" className="text-2xl font-extrabold">For the developer rolling out a first MCP workflow</h2>
         <p className="mt-3 text-sm leading-7 text-muted-foreground">Download a Markdown packet you can edit and share: selection matrix, worked client configuration, permission record, validation prompts, and acceptance/rollback checklist. Use the free planner first to tailor the packet to your goal. This is a reference packet, not a managed integration or security certification. A full refund ends future download access; a partial refund retains the complete packet. Access is paused during an open or lost payment dispute.</p>
-        <h3 className="mt-6 text-lg font-bold">Sample from the paid packet: boundary and rollout record</h3>
+        <h3 className="mt-6 text-lg font-bold">Sample from the paid packet</h3>
+        <a href={`/samples/starter-kit/${goal ?? "research"}`} download className="mt-2 inline-block font-bold text-sky underline underline-offset-2">
+          Download the free Markdown sample
+        </a>
         <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-xl border border-border p-4 text-xs leading-6">{packetPreview}</pre>
         <p className="mt-4 text-sm text-muted-foreground">After verified payment, the checkout return page provides the download. Keep that link and save the file. {checkoutConfigured ? "Purchases linked to your verified buyer account can also be recovered from your purchases page." : "Buyer account recovery is temporarily unavailable while setup is completed."}</p>
       </section>

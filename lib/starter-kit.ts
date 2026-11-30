@@ -1,4 +1,4 @@
-import { buildStackBrief, getStackGoal, getStackRecommendations, isStackGoalId } from "@/lib/stack-planner";
+import { buildStackBrief, getStackGoal, getStackRecommendations, isStackGoalId, type StackGoalId, type StackRecommendation } from "@/lib/stack-planner";
 
 export const starterKitFilename = "everymcp-mcp-integration-starter-kit.md";
 
@@ -33,6 +33,45 @@ Before using real data, record the actual command, pinned versions, timestamp, o
 `;
 }
 
+const matrixHeader = `| Listing | Primary use case | Catalog source | Repository | Installation note |
+| --- | --- | --- | --- | --- |`;
+
+function matrixRow(mcp: StackRecommendation["mcp"]): string {
+  return `| ${mcp.name} | ${mcp.useCase} | ${mcp.source} | ${mcp.repo} | ${mcp.installation} |`;
+}
+
+function boundaryRecord(goal: string | undefined): string {
+  return `${workedBoundaryExample(goal)}| Boundary | Decision |
+| --- | --- |
+| Allowed tools | |
+| Read-only or write-capable | |
+| Approved data sources | |
+| Approved destinations | |
+| Allowed filesystem paths or database schemas | |
+| Human approval required before writes | |
+| Logs and retention | |
+| Kill switch or rollback owner | |
+
+Start in an isolated development environment with synthetic data. Keep write access disabled until the read-only path passes. Pin the evaluated version or commit and record every credential or permission change.`;
+}
+
+export function buildStarterKitSample(goal: StackGoalId): string {
+  const title = "# EveryMCP starter kit sample";
+  const boundary = "## Boundary and rollout record\n\n" + boundaryRecord(goal);
+  if (goal === "research") return [title, boundary].join("\n\n");
+
+  const first = getStackRecommendations(goal)[0];
+  if (!first) return [title, boundary].join("\n\n");
+  const { label, proof } = getStackGoal(goal);
+  const selection = [
+    `## ${label}`,
+    first.role,
+    [matrixHeader, matrixRow(first.mcp)].join("\n"),
+    [`Task: ${proof.task}`, `Success: ${proof.success}`, `Stop: ${proof.stop}`].join("\n"),
+  ].join("\n\n");
+  return [title, selection, boundary].join("\n\n");
+}
+
 function personalizedStackSection(goal: string | undefined): string {
   if (!isStackGoalId(goal)) return "";
 
@@ -55,7 +94,7 @@ export function buildStarterKit(goal?: string): string {
     : (["research", "ship-software"] as const).flatMap(getStackRecommendations);
   const selection = [...new Map(recommendations.map(({ mcp }) => [mcp.id, mcp])).values()];
   const catalogSelectionRows = selection
-    .map((mcp) => `| ${mcp.name} | ${mcp.useCase} | ${mcp.source} | ${mcp.repo} | ${mcp.installation} |`)
+    .map(matrixRow)
     .join("\n");
   const catalogSelectionNotes = selection
     .map((mcp) => `- **${mcp.name}** — ${mcp.description} Use cases in the catalog: ${mcp.useCases.join(", ")}.`)
@@ -93,8 +132,7 @@ Use the decision rule below before opening a credentialed connection:
 
 ${selectionDescription} Follow each linked repository or registry source before installation; catalog inclusion is an indexed reference, not a security audit or endorsement.
 
-| Listing | Primary use case | Catalog source | Repository | Installation note |
-| --- | --- | --- | --- | --- |
+${matrixHeader}
 ${catalogSelectionRows}
 
 ${catalogSelectionNotes}
@@ -159,18 +197,7 @@ For a credentialed server, keep the secret in the client or deployment secret st
 
 ## 5. Boundary and rollout record
 
-${workedBoundaryExample(goal)}| Boundary | Decision |
-| --- | --- |
-| Allowed tools | |
-| Read-only or write-capable | |
-| Approved data sources | |
-| Approved destinations | |
-| Allowed filesystem paths or database schemas | |
-| Human approval required before writes | |
-| Logs and retention | |
-| Kill switch or rollback owner | |
-
-Start in an isolated development environment with synthetic data. Keep write access disabled until the read-only path passes. Pin the evaluated version or commit and record every credential or permission change.
+${boundaryRecord(goal)}
 
 ## 6. Repeatable validation assets
 

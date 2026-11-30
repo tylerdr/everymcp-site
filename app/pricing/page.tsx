@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getMcpBySlug } from "@/lib/mcps";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { isStackGoalId } from "@/lib/stack-planner";
-import { isStarterKitAvailable } from "@/lib/starter-kit-availability";
+import { getStarterBinding } from "@/lib/recovery/binding";
 import { buildStarterKit } from "@/lib/starter-kit";
 
 export const metadata: Metadata = {
@@ -51,7 +51,7 @@ function firstParam(value: string | string[] | undefined) {
 }
 
 export default async function PricingPage({ searchParams }: PricingPageProps) {
-  const kitAvailable = await isStarterKitAvailable();
+  const checkoutConfigured = await getStarterBinding()?.ready() || false;
   const requestedSource = firstParam(searchParams?.source);
   const requestedGoal = firstParam(searchParams?.goal);
   const requestedListing = firstParam(searchParams?.listing);
@@ -90,7 +90,7 @@ export default async function PricingPage({ searchParams }: PricingPageProps) {
             </ul>
             <div className="mt-8">
               {tier.selfServe ? (
-                kitAvailable ? (
+                checkoutConfigured ? (
                   <CheckoutButton
                     plan="starter"
                     label={tier.cta.label}
@@ -124,7 +124,7 @@ export default async function PricingPage({ searchParams }: PricingPageProps) {
         <p className="mt-3 text-sm leading-7 text-muted-foreground">Download a Markdown packet you can edit and share: selection matrix, worked client configuration, permission record, validation prompts, and acceptance/rollback checklist. Use the free planner first to tailor the packet to your goal. This is a reference packet, not a managed integration or security certification. A full refund ends future download access; a partial refund retains the complete packet. Access is paused during an open or lost payment dispute.</p>
         <h3 className="mt-6 text-lg font-bold">Sample from the paid packet: boundary and rollout record</h3>
         <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-xl border border-border p-4 text-xs leading-6">{packetPreview}</pre>
-        <p className="mt-4 text-sm text-muted-foreground">After verified payment, the checkout return page provides the download. Keep that link and save the file. {kitAvailable ? "Purchases linked to your verified buyer account can also be recovered from your purchases page." : "Buyer account recovery is temporarily unavailable while setup is completed."}</p>
+        <p className="mt-4 text-sm text-muted-foreground">After verified payment, the checkout return page provides the download. Keep that link and save the file. {checkoutConfigured ? "Purchases linked to your verified buyer account can also be recovered from your purchases page." : "Buyer account recovery is temporarily unavailable while setup is completed."}</p>
       </section>
 
       <div className="mt-12 rounded-3xl border border-slate-200 bg-white p-8 text-center">

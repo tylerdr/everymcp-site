@@ -7,9 +7,6 @@ import { McpCard } from "@/components/McpCard";
 import { categories } from "@/data/categories";
 import { catalogTrust } from "@/lib/catalog-trust";
 import { featuredMcps, mcps } from "@/lib/mcps";
-import { isStarterKitAvailable } from "@/lib/starter-kit-availability";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   alternates: {
@@ -17,9 +14,7 @@ export const metadata: Metadata = {
   }
 };
 
-export default async function Home() {
-  const kitAvailable = await isStarterKitAvailable();
-
+export default function Home() {
   return (
     <>
       <section className="mx-auto w-full max-w-6xl px-4 pb-12 pt-16 sm:px-6 sm:pt-20">
@@ -59,7 +54,7 @@ export default async function Home() {
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
             <p className="text-3xl font-extrabold text-ink">$49</p>
-            <p className="mt-1 text-sm text-slate-600">{kitAvailable ? "One-time starter kit with download after verified payment" : "One-time starter kit · checkout temporarily closed"}</p>
+            <p className="mt-1 text-sm text-slate-600">One-time starter kit · <Link href="/pricing#starter-kit" className="font-semibold underline">Check availability</Link></p>
           </div>
         </div>
       </section>
@@ -118,10 +113,10 @@ export default async function Home() {
                 Build my free stack
               </Link>
               <Link
-                href={kitAvailable ? "/pricing#starter-kit" : "/pricing#kit-preview"}
+                href="/pricing#kit-preview"
                 className="inline-flex rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white transition hover:bg-sky"
               >
-                {kitAvailable ? "Get the $49 starter kit" : "Read the starter kit sample"}
+                Read the starter kit sample
               </Link>
               <Link
                 href="/services"

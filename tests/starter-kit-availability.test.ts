@@ -2,6 +2,8 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import Home from "../app/page";
+import PlannerPage from "../app/plan/page";
+import { buildStackBrief, stackGoals } from "../lib/stack-planner";
 import PricingPage from "../app/pricing/page";
 
 const binding = vi.hoisted(() => vi.fn());
@@ -33,4 +35,20 @@ it.each([
   expect(pricing.includes('href="#kit-preview"')).toBe(ready !== true);
   expect(pricing.includes("Get the starter kit")).toBe(ready === true);
   expect(pricing.includes("Checkout is temporarily closed")).toBe(ready !== true);
+});
+
+it.each(stackGoals)("shows the first trial and preserves the kit handoff for $id", (goal) => {
+  const page = renderToStaticMarkup(PlannerPage({ searchParams: { goal: goal.id } }));
+  const brief = buildStackBrief(goal.id);
+  for (const instruction of [goal.proof.task, goal.proof.success, goal.proof.stop]) {
+    expect(page).toContain(instruction);
+    expect(brief).toContain(instruction);
+  }
+  expect(page).toContain(`href="/pricing?source=stack-planner&amp;goal=${goal.id}#starter-kit"`);
+});
+
+it("shows the outcome chooser before offering a trial", () => {
+  const page = renderToStaticMarkup(PlannerPage({ searchParams: { goal: "unknown" } }));
+  expect(page).toContain("Choose an outcome");
+  expect(page).not.toContain("Try your first workflow");
 });

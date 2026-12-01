@@ -103,13 +103,18 @@ export default function PlannerPage({ searchParams }: PlannerPageProps) {
 
           <div className="mx-auto mt-8 grid max-w-4xl gap-6 rounded-3xl border border-primary/20 bg-primary/5 p-7 md:grid-cols-[1fr_auto] md:items-center">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Next 30 minutes</p>
-              <h2 className="mt-2 text-2xl font-extrabold text-foreground">Prove one useful path before connecting everything.</h2>
-              <ol className="mt-4 space-y-2 text-sm leading-6 text-foreground">
-                <li><strong>1.</strong> Open the first listing and verify its source, auth model, and tools against your exact workflow.</li>
-                <li><strong>2.</strong> Connect the smallest read-only capability that can complete one useful task.</li>
-                <li><strong>3.</strong> Write the expected result and rollback step before you add the next server.</li>
-              </ol>
+              <h2 className="text-2xl font-extrabold text-foreground">Try your first workflow</h2>
+              <p className="mt-3 text-sm leading-6 text-foreground">{goal.proof.task}</p>
+              <dl className="mt-4 space-y-3 text-sm leading-6">
+                <div>
+                  <dt className="font-bold text-foreground">Success criterion</dt>
+                  <dd className="text-muted-foreground">{goal.proof.success}</dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-foreground">When to stop</dt>
+                  <dd className="text-muted-foreground">{goal.proof.stop}</dd>
+                </div>
+              </dl>
             </div>
             <div className="md:text-right">
               <StarterKitHandoff goal={goalId} />

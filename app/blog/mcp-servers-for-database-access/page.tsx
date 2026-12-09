@@ -253,7 +253,7 @@ export default function MCPDatabasePage() {
             </li>
           </ul>
 
-          <h2>How to Choose a Database MCP Server</h2>
+          <h2 id="selection-checklist" className="scroll-mt-24">How to Choose a Database MCP Server</h2>
           <p>
             When evaluating database MCP servers, ask these questions:
           </p>

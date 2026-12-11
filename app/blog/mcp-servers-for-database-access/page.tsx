@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DatabaseComparisonSample } from "@/components/DatabaseComparisonSample";
+import { buildStarterKitSample } from "@/lib/starter-kit";
 
 export const metadata: Metadata = {
   title: "Best MCP Servers for Database Access: SQL, NoSQL & More",
@@ -285,6 +287,8 @@ export default function MCPDatabasePage() {
               model can self-correct and retry with fixed SQL.
             </li>
           </ol>
+
+          <DatabaseComparisonSample sample={buildStarterKitSample("analyze-data")} />
 
           <h2>Security Best Practices</h2>
           <p>

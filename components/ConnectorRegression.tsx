@@ -64,17 +64,24 @@ export function ConnectorRegression() {
         </div>
         <p className="text-sm text-muted-foreground">Use one row per unique key and a complete reference. Cells are compared as text. Row and column order may differ. A header alone represents zero rows.</p>
         <div className="grid gap-4 md:grid-cols-2">
-          <label className={labelStyle}>Expected CSV<textarea className={areaStyle} spellCheck={false} value={fixture.expectedCsv} onChange={e => updateFixture({ expectedCsv: e.target.value })} /></label>
-          <label className={labelStyle}>Second export CSV<textarea className={areaStyle} spellCheck={false} value={observed} onChange={e => { edit(); setObserved(e.target.value); }} /></label>
+          <div>
+            <label className={labelStyle} htmlFor="reference-csv">Expected CSV</label>
+            <textarea id="reference-csv" className={areaStyle} spellCheck={false} value={fixture.expectedCsv} onChange={e => updateFixture({ expectedCsv: e.target.value })} />
+          </div>
+          <div>
+            <label className={labelStyle} htmlFor="second-csv">Second export CSV</label>
+            <textarea id="second-csv" className={areaStyle} spellCheck={false} value={observed} onChange={e => { edit(); setObserved(e.target.value); }} />
+          </div>
         </div>
         <p className="text-xs text-muted-foreground">Up to {maxCsvLength.toLocaleString("en-US")} characters per CSV. Use quotes around fields containing commas or newlines.</p>
-        <label className={labelStyle}>Second export coverage
-          <NativeSelect value={coverage} onChange={e => { setReport(null); setNote(""); setCoverage(e.target.value as Coverage); }}>
+        <div>
+          <label className={labelStyle} htmlFor="export-coverage">Second export coverage</label>
+          <NativeSelect id="export-coverage" value={coverage} onChange={e => { setReport(null); setNote(""); setCoverage(e.target.value as Coverage); }}>
             <NativeSelectOption value="unknown">Unknown</NativeSelectOption>
             <NativeSelectOption value="partial">Partial</NativeSelectOption>
             <NativeSelectOption value="complete">Complete</NativeSelectOption>
           </NativeSelect>
-        </label>
+        </div>
         <div className="flex flex-wrap gap-2">
           <Button type="button" onClick={run}>Compare exports</Button>
           <Button type="button" variant="outline" onClick={saveReference}>Save reference fixture</Button>

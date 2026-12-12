@@ -44,7 +44,7 @@ export function DatabaseComparisonSample({ sample }: { sample: string }) {
       <Input
         id="database-task"
         className="mt-1"
-        placeholder="Count open tickets in a read-only test dataset"
+        placeholder="List the open ticket IDs in a read-only test dataset"
         autoComplete="off"
         value={task}
         onChange={(event) => setTask(event.target.value)}

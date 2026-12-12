@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DatabaseComparisonSample } from "@/components/DatabaseComparisonSample";
+import { SyntheticTicketCheck } from "@/components/SyntheticTicketCheck";
 import { buildStarterKitSample } from "@/lib/starter-kit";
 
 export const metadata: Metadata = {
@@ -288,6 +289,7 @@ export default function MCPDatabasePage() {
             </li>
           </ol>
 
+          <SyntheticTicketCheck />
           <DatabaseComparisonSample sample={buildStarterKitSample("analyze-data")} />
 
           <h2>Security Best Practices</h2>

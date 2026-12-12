@@ -15,7 +15,7 @@
     },
     {
       "name": "Ticket ownership",
-      "acceptance": "Return the frozen team for each ticket and follow the cursor to the final page.",
+      "acceptance": "T20 moved from Support to Data before the queue was frozen. Return the frozen team for each ticket and follow the cursor to the final page.",
       "pages": [
         { "page": 1, "expected": "T20 → Data · more", "adapter4": "T20 → Data · more", "adapter5": "T20 → Support · more" },
         { "page": 2, "expected": "T21 → Ops · end", "adapter4": "T21 → Ops · end", "adapter5": "No page captured" }

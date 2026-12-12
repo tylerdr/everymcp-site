@@ -44,6 +44,14 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
       <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">{category.blurb}</p>
       <p className="mt-2 text-sm font-semibold text-slate-700">{servers.length} servers in this category</p>
 
+      {category.slug === "databases" && (
+        <Button asChild variant="outline" className="mt-4 h-auto whitespace-normal">
+          <Link href="/blog/mcp-servers-for-database-access#selection-checklist">
+            Compare database connectors with five selection questions
+          </Link>
+        </Button>
+      )}
+
       {hasWebRetrievalGuide && (
         <aside aria-labelledby="web-retrieval-guide" className="mt-6 rounded-2xl border border-border bg-background p-6 text-foreground">
           <h2 id="web-retrieval-guide" className="text-lg font-bold">Choose how your agent reads the web</h2>

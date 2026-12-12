@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DatabaseComparisonSample } from "@/components/DatabaseComparisonSample";
+import { SyntheticTicketCheck } from "@/components/SyntheticTicketCheck";
+import { buildStarterKitSample } from "@/lib/starter-kit";
 
 export const metadata: Metadata = {
   title: "Best MCP Servers for Database Access: SQL, NoSQL & More",
@@ -253,7 +256,7 @@ export default function MCPDatabasePage() {
             </li>
           </ul>
 
-          <h2>How to Choose a Database MCP Server</h2>
+          <h2 id="selection-checklist" className="scroll-mt-24">How to Choose a Database MCP Server</h2>
           <p>
             When evaluating database MCP servers, ask these questions:
           </p>
@@ -285,6 +288,9 @@ export default function MCPDatabasePage() {
               model can self-correct and retry with fixed SQL.
             </li>
           </ol>
+
+          <SyntheticTicketCheck />
+          <DatabaseComparisonSample sample={buildStarterKitSample("analyze-data")} />
 
           <h2>Security Best Practices</h2>
           <p>

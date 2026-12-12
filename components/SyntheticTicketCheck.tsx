@@ -48,6 +48,7 @@ export function SyntheticTicketCheck() {
       </ul>
       <p className="mt-4 text-sm text-muted-foreground">Use a known reference and compare the IDs before relying on a row count. These outputs are illustrative.</p>
       <Link className="mt-3 inline-block text-sm font-semibold text-primary underline" href="/tools/connector-regression">Run a regression test on two saved exports</Link>
+      <p className="mt-3 text-sm">Checking a version upgrade? <Link className="font-semibold text-primary underline" href="/starter-kit/connector-upgrade-replay">Decide whether to ship Adapter 5 using two paginated cases</Link>.</p>
     </section>
   );
 }

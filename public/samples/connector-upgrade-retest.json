@@ -1,0 +1,28 @@
+{
+  "example": "Fictional ticket queue, frozen before the upgrade",
+  "decision": "Hold Adapter 5 for 2 cases",
+  "cases": [
+    {
+      "name": "All open tickets",
+      "acceptance": "Return each of the four open ticket IDs exactly once across both pages. Order within a page does not matter.",
+      "pages": [
+        { "page": 1, "expected": "T10, T11 · more", "adapter4": "T10, T11 · more", "adapter5": "T10, T11 · more" },
+        { "page": 2, "expected": "T12, T13 · end", "adapter4": "T12, T13 · end", "adapter5": "T12, T11 · end" }
+      ],
+      "classification": "New failure",
+      "finding": "Adapter 5 returns four rows. T11 appears on both pages and displaces T13 on page 2. Adapter 4 returned each expected ID once.",
+      "retest": "Replay both pages of the frozen open queue. Confirm T10, T11, T12 and T13 each occur once, and page 2 ends the result."
+    },
+    {
+      "name": "Ticket ownership",
+      "acceptance": "T20 moved from Support to Data before the queue was frozen. Return the frozen team for each ticket and follow the cursor to the final page.",
+      "pages": [
+        { "page": 1, "expected": "T20 → Data · more", "adapter4": "T20 → Data · more", "adapter5": "T20 → Support · more" },
+        { "page": 2, "expected": "T21 → Ops · end", "adapter4": "T21 → Ops · end", "adapter5": "No page captured" }
+      ],
+      "classification": "New failure",
+      "finding": "Adapter 5 shows the stale team for T20 on page 1. Its cursor indicates more results, but page 2 was never captured. T21’s presence in the full result is unknown.",
+      "retest": "Check T20 maps to Data on page 1. Follow its cursor, capture T21 mapped to Ops on page 2, and confirm the result ends there."
+    }
+  ]
+}

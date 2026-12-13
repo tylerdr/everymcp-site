@@ -278,7 +278,7 @@
     "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
     "featured": false,
     "useCase": "Research",
-    "platform": "Node.js",
+    "platform": "Python",
     "source": "modelcontextprotocol/servers",
     "installation": "Run the official Fetch server to retrieve approved public URLs as readable content.",
     "useCases": [
@@ -11661,7 +11661,7 @@
     "id": "fetch-mcp",
     "name": "Fetch MCP Server",
     "slug": "fetch-mcp",
-    "description": "Make HTTP requests \u2014 GET, POST, PUT, DELETE \u2014 from your AI assistant and parse web content or API responses via MCP.",
+    "description": "Retrieve content from a known URL. The Fetch tool can convert HTML to Markdown or return the raw content.",
     "category": "web-search-research",
     "tags": [
       "http",
@@ -11673,13 +11673,13 @@
     "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
     "featured": true,
     "useCase": "Web Access",
-    "platform": "Local",
+    "platform": "Python",
     "source": "modelcontextprotocol/servers",
-    "installation": "Install via npm from the official MCP servers repository.",
+    "installation": "Run mcp-server-fetch with uvx, or install the Python package mcp-server-fetch with pip. The maintainer README includes client configuration examples.",
     "useCases": [
-      "Web scraping",
-      "API calls",
-      "Content extraction"
+      "Reading a known URL",
+      "Converting HTML to Markdown",
+      "Reading long pages in chunks"
     ]
   },
   {

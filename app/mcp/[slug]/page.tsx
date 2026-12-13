@@ -8,6 +8,8 @@ import { categories } from "@/data/categories";
 import { getListingEvidence } from "@/lib/listing-evidence";
 import { mcps } from "@/lib/mcps";
 
+const webRetrievalListings = new Set(["fetch", "fetch-mcp", "playwright-mcp-official", "firecrawl", "firecrawl-mcp"]);
+
 export function generateStaticParams() {
   return mcps.map((mcp) => ({ slug: mcp.slug }));
 }
@@ -24,6 +26,10 @@ export default function McpDetailPage({ params }: { params: { slug: string } }) 
   const category = categories.find((item) => item.slug === mcp.category);
   const evidence = getListingEvidence(mcp.slug);
   const sourceUrl = mcp.documentationUrl || mcp.repo;
+  const hasRetrievalGuide = webRetrievalListings.has(mcp.slug);
+  const sameSourceListing = hasRetrievalGuide
+    ? mcps.find((item) => item.slug !== mcp.slug && webRetrievalListings.has(item.slug) && item.repo === mcp.repo)
+    : undefined;
 
   return (
     <section className="mx-auto w-full max-w-4xl px-4 pb-16 pt-12 sm:px-6">
@@ -57,6 +63,20 @@ export default function McpDetailPage({ params }: { params: { slug: string } }) 
             </dd>
           </div>
         </dl>
+
+        {hasRetrievalGuide && (
+          <aside aria-labelledby="web-retrieval-comparison" className="mt-8">
+            <h2 id="web-retrieval-comparison" className="text-xl font-extrabold text-foreground">Choosing how to read a web page?</h2>
+            {sameSourceListing && (
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                This listing and <Link href={`/mcp/${sameSourceListing.slug}`} className="font-semibold underline">{sameSourceListing.name}</Link> point to the same repository.
+              </p>
+            )}
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+              <Link href="/blog/mcp-servers-for-web-scraping#choose-approach" className="font-semibold underline">Compare Fetch, Microsoft Playwright and Firecrawl</Link> for reading a known URL, interacting with a page or extracting data through a hosted service.
+            </p>
+          </aside>
+        )}
 
         <div className="mt-8 space-y-8">
           <article>

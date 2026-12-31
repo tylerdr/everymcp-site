@@ -1,74 +1,53 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LeadForm } from "@/components/LeadForm";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Sponsor EveryMCP",
-  description: "Reach MCP buyers with a featured sponsor placement on EveryMCP.",
-  alternates: {
-    canonical: "/sponsor"
-  }
+  description: "Prepare a proposal for a disclosed directory sponsorship. One-time placements start at $500 and require scope and inventory approval.",
+  alternates: { canonical: "/sponsor" }
 };
-
-const includes = [
-  "Featured sponsor badge in directory listings",
-  "Pinned placement on homepage sponsor module",
-  "Inclusion in outbound distribution content",
-  "Direct intro path for implementation-ready teams"
-];
 
 export default function SponsorPage() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 pb-16 pt-12 sm:px-6">
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
-        <article className="rounded-3xl border border-slate-200 bg-white p-8 shadow-soft">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky">Sponsorship</p>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-ink">Get in front of MCP buyers</h1>
-          <p className="mt-4 text-sm leading-7 text-slate-600">
-            Sponsor EveryMCP to reach engineering leaders actively evaluating Model Context Protocol infrastructure.
+    <section className="mx-auto w-full max-w-6xl px-4 pb-16 pt-12 text-foreground sm:px-6">
+      <div className="grid items-start gap-8 lg:grid-cols-[1.1fr_1fr]">
+        <article className="rounded-3xl border border-border bg-background p-6 shadow-soft sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Directory sponsorship</p>
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight">Propose a sponsored placement</h1>
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">
+            Choose a category or comparison where your product helps a developer make a specific decision.
+            For example, a retrieval tool could propose a placement alongside the{" "}
+            <Link href="/blog/mcp-servers-for-web-scraping" className="text-primary underline underline-offset-4">web scraping guide</Link>.
           </p>
-
-          <h2 className="mt-8 text-xl font-extrabold text-ink">What&apos;s included</h2>
-          <ul className="mt-4 space-y-2 text-sm text-slate-700">
-            {includes.map((item) => (
-              <li key={item}>• {item}</li>
-            ))}
+          <h2 className="mt-8 text-xl font-extrabold">From $500 one time</h2>
+          <p className="mt-2 text-sm leading-7 text-muted-foreground">Each proposal requires approval of the page, inventory, dates, copy and fee before a placement can be booked.</p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6">
+            <li>One placement labeled <strong>Sponsored</strong>, separate from the editorial comparison, with your product name, approved description and destination link.</li>
+            <li>An agreed start and end date. Delivery evidence consists of the public page URL and a dated screenshot showing the placement.</li>
           </ul>
-
-          <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-            <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Starting at</p>
-            <p className="mt-2 text-4xl font-extrabold text-ink">$500</p>
-            <p className="mt-2 text-sm text-slate-600">Launch sponsor slot (human coordinated placement package).</p>
-            <div className="mt-5">
-              <Link href="#sponsor-inquiry" className="inline-flex rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition hover:bg-sky">
-                Open sponsor inquiry
-              </Link>
-            </div>
-            <p className="mt-3 text-sm text-slate-600">
-              Prefer to confirm audience fit first? Use the sponsor inquiry form and we&apos;ll reply with placement details.
-            </p>
-          </div>
-
-          <p className="mt-6 text-sm text-slate-600">
-            Have complex enterprise MCP requirements?{" "}
-            <Link href="/services" className="font-semibold text-sky hover:text-ink">
-              Share enterprise consulting context
-            </Link>
-            .
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">Sponsorship leaves organic directory order and editorial recommendations independent. The package carries no traffic or lead guarantee.</p>
+          <Button asChild className="mt-5 h-auto whitespace-normal py-3">
+            <a href="/samples/directory-sponsor-brief.md" download>Download the sponsor brief (Markdown)</a>
+          </Button>
+          <p className="mt-2 text-sm text-muted-foreground">Fill it out offline to prepare your proposal.</p>
+          <p className="mt-6 text-sm text-muted-foreground">
+            For enterprise implementation questions,{" "}
+            <Link href="/services" className="text-primary underline underline-offset-4">share consulting context</Link>.
           </p>
         </article>
-
-        <article id="sponsor-inquiry" className="rounded-3xl border border-slate-200 bg-white p-8 shadow-soft">
-          <h2 className="text-2xl font-extrabold text-ink">Talk through sponsor fit</h2>
-          <p className="mt-3 text-sm leading-7 text-slate-600">
-            Share your product, audience, and launch window to receive the existing catalog methodology resource. Placement fit, inventory, and timing remain subject to a later scope review.
+        <article id="sponsor-inquiry" className="rounded-3xl border border-border bg-background p-6 shadow-soft sm:p-8">
+          <h2 className="text-2xl font-extrabold tracking-tight">Sponsor inquiry</h2>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">
+            Share the proposed page, buyer use case and preferred dates to request the catalog methodology. Booking requires a separate agreement.
           </p>
           <LeadForm
             className="mt-6"
             intent="sponsor"
-            messagePlaceholder="What are you sponsoring, who do you want to reach, and when do you want to run?"
-            submitLabel="Request Sponsor Details"
-            successMessage="Thanks. Your sponsor inquiry was submitted."
+            messagePlaceholder="Which page fits your product, what decision does it support, and when would you like the placement to run?"
+            submitLabel="Request methodology and share proposal"
+            successMessage="Your inquiry was saved."
           />
         </article>
       </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WebRetrievalActions } from "@/components/WebRetrievalActions";
+import { SaveRetrievalTrial, WebRetrievalActions } from "@/components/WebRetrievalActions";
 import { STARTER_KIT_AMOUNT } from "@/lib/products";
 
 const title = "MCP Servers for Web Scraping: Fetch, Playwright or Firecrawl?";
@@ -34,7 +34,8 @@ const approaches = [
     check: "Does the returned content contain the needed fields? A page that depends on browser interaction may need another approach.",
     source: "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
     sourceLabel: "Fetch maintainer README",
-    listing: "/mcp/fetch"
+    trial: "Serve two approved HTML fixtures, one with a plan name and one without it. Accept if the output reproduces the first plan and identifies the missing field in the second, citing each fixture URL.",
+    slug: "fetch"
   },
   {
     name: "Microsoft Playwright MCP",
@@ -43,7 +44,8 @@ const approaches = [
     check: "Use an isolated test context. Decide which navigation and interaction tools to expose before connecting an account.",
     source: "https://github.com/microsoft/playwright-mcp",
     sourceLabel: "Microsoft Playwright MCP README",
-    listing: "/mcp/playwright-mcp-official"
+    trial: "Use an approved fixture with the plan name behind a disclosure button. Accept if the client opens that control, reads the revealed plan and cites the fixture URL. Stop before login, submission or any write.",
+    slug: "playwright-mcp-official"
   },
   {
     name: "Firecrawl MCP",
@@ -52,7 +54,8 @@ const approaches = [
     check: "Confirm the required tool, data destination and usage limit. Test the actual target pages before estimating costs or subscribing.",
     source: "https://docs.firecrawl.dev/mcp-server",
     sourceLabel: "Firecrawl MCP documentation",
-    listing: "/mcp/firecrawl"
+    trial: "Choose one approved fixture and record the allowed destination and maximum usage before the trial. Accept if the returned plan name and source match the fixture within that limit. Stop if the tool, destination or usage cannot be bounded.",
+    slug: "firecrawl"
   }
 ];
 
@@ -80,7 +83,8 @@ export default function MCPWebScrapingPage() {
               <p className="mt-2 font-semibold">{approach.need}</p>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{approach.documented} <a href={approach.source} className="text-primary underline underline-offset-4">{approach.sourceLabel}</a>.</p>
               <p className="mt-3 text-sm leading-7"><strong>Your first check:</strong> {approach.check}</p>
-              <Link href={approach.listing} className="mt-3 inline-block text-sm text-primary underline underline-offset-4">Inspect the {approach.name} directory listing</Link>
+              <Link href={`/mcp/${approach.slug}`} className="mt-3 inline-block text-sm text-primary underline underline-offset-4">Inspect the {approach.name} directory listing</Link>
+              <SaveRetrievalTrial name={approach.name} slug={approach.slug} need={approach.need} source={approach.source} trial={approach.trial} />
             </section>
           ))}
         </div>
@@ -118,6 +122,7 @@ export default function MCPWebScrapingPage() {
 
       <footer className="mt-10 border-t border-border pt-6 text-sm leading-7 text-muted-foreground">
         <p>Read the <Link href="/methodology" className="text-primary underline underline-offset-4">catalog methodology</Link> for how source references differ from independent verification. Continue with <Link href="/blog/how-to-choose-an-mcp-server" className="text-primary underline underline-offset-4">the MCP selection guide</Link> or <Link href="/directory" className="text-primary underline underline-offset-4">browse the directory</Link>.</p>
+        <p className="mt-3">For vendors proposing a labeled placement alongside a comparison, <Link href="/sponsor" className="text-primary underline underline-offset-4">review the one-time sponsor package and brief</Link>.</p>
       </footer>
     </article>
   );

@@ -27,8 +27,8 @@ type LeadStorageConfig = {
 export type LeadCaptureResult =
   | { status: "captured"; duplicate: false }
   | { status: "already_captured"; duplicate: true }
-  | { status: "confirmation_unavailable"; saved: boolean; retryable: true }
-  | { status: "unavailable"; reason: "unconfigured" | "transient" | "provider_rejected"; retryable: boolean };
+  | { status: "outcome_unknown"; retryable: true }
+  | { status: "unavailable"; reason: "unconfigured" | "provider_rejected"; retryable: boolean };
 
 type ProviderResponse = Record<string, unknown>;
 
@@ -81,13 +81,18 @@ function getLeadStorageConfig(): LeadStorageConfig | null {
   try {
     const url = new URL(rawUrl);
     const localDevelopment = process.env.NODE_ENV !== "production" && ["localhost", "127.0.0.1"].includes(url.hostname);
-    if (url.protocol !== "https:" && !localDevelopment) {
+    const localHttp = localDevelopment && url.protocol === "http:";
+    if (url.username || url.password || (url.protocol !== "https:" && !localHttp)) {
       return null;
     }
     return { url: url.toString(), token };
   } catch {
     return null;
   }
+}
+
+export function isLeadCaptureConfigured() {
+  return getLeadStorageConfig() !== null;
 }
 
 function confirmationAccepted(payload: ProviderResponse | null) {
@@ -116,7 +121,7 @@ function providerPayload(input: LeadInput, idempotencyKey: string) {
 export async function captureLead(input: LeadInput): Promise<LeadCaptureResult> {
   const config = getLeadStorageConfig();
   if (!config) {
-    return { status: "unavailable", reason: "unconfigured", retryable: true };
+    return { status: "unavailable", reason: "unconfigured", retryable: false };
   }
 
   const idempotencyKey = leadIdempotencyKey(input);
@@ -142,15 +147,13 @@ export async function captureLead(input: LeadInput): Promise<LeadCaptureResult> 
         ? { status: "already_captured", duplicate: true }
         : { status: "captured", duplicate: false };
     }
-    if (response.ok || response.status === 409) {
-      return { status: "confirmation_unavailable", saved: response.ok || response.status === 409, retryable: true };
-    }
-    if (response.status === 408 || response.status === 425 || response.status === 429 || response.status >= 500) {
-      return { status: "unavailable", reason: "transient", retryable: true };
+    // An incomplete acknowledgement or a lost response can follow a successful write.
+    if (response.ok || [408, 409, 425, 429].includes(response.status) || response.status >= 500) {
+      return { status: "outcome_unknown", retryable: true };
     }
     return { status: "unavailable", reason: "provider_rejected", retryable: false };
   } catch {
-    return { status: "unavailable", reason: "transient", retryable: true };
+    return { status: "outcome_unknown", retryable: true };
   } finally {
     clearTimeout(timeout);
   }

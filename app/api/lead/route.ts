@@ -1,7 +1,15 @@
 import { NextResponse } from "next/server";
-import { captureLead, LEAD_FOLLOW_UP_PATH, LEAD_RESOURCE_PATH, parseLeadInput } from "@/lib/lead-capture";
+import { captureLead, isLeadCaptureConfigured, LEAD_FOLLOW_UP_PATH, LEAD_RESOURCE_PATH, parseLeadInput } from "@/lib/lead-capture";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export function GET() {
+  return NextResponse.json(
+    { available: isLeadCaptureConfigured() },
+    { headers: { "Cache-Control": "no-store" } }
+  );
+}
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -29,27 +37,29 @@ export async function POST(request: Request) {
     });
   }
 
-  if (result.status === "confirmation_unavailable") {
+  if (result.status === "outcome_unknown") {
     return NextResponse.json(
       {
         ok: false,
-        saved: result.saved,
+        saved: null,
         retryable: true,
         resourcePath: LEAD_RESOURCE_PATH,
-        error: "Your request reached storage, but confirmation is temporarily unavailable. Retry safely; duplicate submissions are deduplicated."
+        error: "We could not confirm whether your request was saved. If you retry, use the same details."
       },
       { status: 503, headers: { "Retry-After": "10" } }
     );
   }
 
+  const unconfigured = result.reason === "unconfigured";
   return NextResponse.json(
     {
       ok: false,
       saved: false,
       retryable: result.retryable,
       resourcePath: LEAD_RESOURCE_PATH,
-      error: "Online lead capture is temporarily unavailable. Nothing was saved or sent. Please try again later."
+      ...(unconfigured && { available: false }),
+      error: unconfigured ? "Online inquiries are unavailable." : "The inquiry service declined this request."
     },
-    { status: 503, headers: { "Retry-After": "10" } }
+    { status: 503 }
   );
 }

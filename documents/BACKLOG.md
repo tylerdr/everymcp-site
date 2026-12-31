@@ -1,3 +1,8 @@
+## December 31, 2026 · Open the free methodology and show inquiry fields only when capture is configured
+
+- [x] Open the free methodology and show inquiry fields only when capture is configured
+- [ ] Verify the public sponsor brief and business contact. Count an inquiry only after an explicit confirmation. Check the superseded lost-response work in #35 after integration.
+
 # Backlog
 
 *Single source of truth for what's next. Coding agents update at session end. Tyler can add at any time.*

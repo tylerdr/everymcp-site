@@ -268,3 +268,7 @@ Recovered exact51b0c7f from saved packet after scratch pruning. Checkout JSON no
 
 ## 2026-10-29 — Source-only worked sample and current-main reconciliation
 Prepared a filled hypothetical research/default boundary sample in the actual paid artifact and pricing excerpt; corrected recovery copy to require availability, verified buyer account and current rights. Preserved immutable original custody and all payment gates. Combined current main's published guide/worksheet/discovery work with PR29 by clean local merge. Three new focused tests, standalone types and changed-file lint pass; independent review PASS. Source only, not a hosted release or paid receipt.
+
+## December 31, 2026 · Open the free methodology and show inquiry fields only when capture is configured
+
+Give developers the methodology directly. A sponsor can take a prepared brief to the existing business contact. Consulting inquiries use the same owner page. The site asks for personal details only when the provider is configured. An unclear acknowledgment offers a retry with the same details.

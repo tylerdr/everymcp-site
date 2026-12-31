@@ -1,3 +1,11 @@
+## December 31, 2026 · Open the free methodology and show inquiry fields only when capture is configured
+
+Give developers the methodology directly. A sponsor can take a prepared brief to the existing business contact. Consulting inquiries use the same owner page. The site asks for personal details only when the provider is configured. An unclear acknowledgment offers a retry with the same details.
+
+The inquiry, checkout and fulfillment tests include a dropped response after the first save, followed by an idempotent retry. No real inquiry was submitted.
+
+Verify the public sponsor brief and business contact. Count an inquiry only after an explicit confirmation. Check the superseded lost-response work in #35 after integration. This change leaves payment and delivery configuration in place.
+
 # EveryMCP — October 29 source and revenue-readiness handoff
 
 ## Current source and release state

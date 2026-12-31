@@ -1,6 +1,8 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+
+const UNCONFIRMED = "We could not confirm whether your request was saved. If you retry, use the same details.";
 
 type LeadFormProps = {
   compact?: boolean;
@@ -16,12 +18,27 @@ export function LeadForm({
   className = "",
   intent = "catalog",
   messagePlaceholder = "What are you trying to connect, launch, or evaluate?",
-  submitLabel = "Request the resource",
+  submitLabel = "Share my evaluation question",
   successMessage = "Your request is confirmed and saved."
 }: LeadFormProps) {
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"unavailable" | "idle" | "submitting" | "success" | "duplicate" | "error">("unavailable");
   const [error, setError] = useState<string | null>(null);
-  const [confirmationPath, setConfirmationPath] = useState("/methodology");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function checkAvailability() {
+      try {
+        const response = await fetch("/api/lead", { cache: "no-store", signal: controller.signal });
+        if (response.ok && (await response.json()).available === true && !controller.signal.aborted) {
+          setStatus("idle");
+        }
+      } catch {
+        // The free resource stays available if the configuration check fails.
+      }
+    }
+    void checkAvailability();
+    return () => controller.abort();
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -42,46 +59,50 @@ export function LeadForm({
           consent: formData.get("consent") === "on"
         })
       });
-      const payload = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-        confirmation?: { resourcePath?: string };
-      };
-
-      if (!response.ok || !payload.ok) {
-        setStatus("error");
-        setError(payload.error || "Lead capture is temporarily unavailable. Please try again later.");
+      const payload = await response.json();
+      const confirmation = payload?.confirmation?.status;
+      if (response.ok && payload?.ok === true && (confirmation === "confirmed" || confirmation === "already_registered")) {
+        setStatus(confirmation === "confirmed" ? "success" : "duplicate");
         return;
       }
-
-      setConfirmationPath(payload.confirmation?.resourcePath || "/methodology");
-      setStatus("success");
+      if (payload?.available === false) {
+        setStatus("unavailable");
+        setError("The inquiry form is no longer available. This attempt was not saved.");
+        return;
+      }
+      setStatus("error");
+      setError(typeof payload?.error === "string" ? payload.error : UNCONFIRMED);
     } catch {
       setStatus("error");
-      setError("Lead capture is temporarily unavailable. Please try again later.");
+      setError(UNCONFIRMED);
     }
   }
 
   return (
     <section className={`space-y-4 ${className}`}>
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky">{compact ? "Free methodology follow-up" : "Tell us what you need"}</p>
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          {compact
-            ? "Request the existing catalog methodology and a practical next step for your MCP evaluation."
-            : "Share your context and receive the existing methodology resource with the next step for your request."}
+      {compact && (
+        <p className="text-sm leading-6 text-slate-600">
+          See which details come from publishers and what to verify before choosing a server.
         </p>
-      </div>
-
-      {status === "success" ? (
+      )}
+      {status === "success" || status === "duplicate" ? (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4" aria-live="polite">
-          <p className="text-sm font-semibold text-emerald-900">{successMessage}</p>
-          <a className="mt-3 inline-flex font-bold text-emerald-800 underline underline-offset-2" href={confirmationPath}>
+          <p className="text-sm font-semibold text-emerald-900">
+            {status === "success" ? successMessage : "A request already exists for this email and topic. Any new details may not have been saved."}
+          </p>
+          <a className="mt-3 inline-flex font-bold text-emerald-800 underline underline-offset-2" href="/methodology">
             Read the methodology follow-up →
           </a>
         </div>
       ) : (
+        <a className="inline-block text-sm font-bold text-primary underline underline-offset-2" href="/methodology">
+          Read the free catalog methodology
+        </a>
+      )}
+
+      {(status === "idle" || status === "submitting" || status === "error") && (
         <form className="space-y-3" onSubmit={handleSubmit}>
+          <p className="text-sm font-semibold">Optional inquiry</p>
           <label className="block text-sm font-semibold text-slate-700">
             Name
             <input name="name" required minLength={2} maxLength={120} autoComplete="name" className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 font-normal" />
@@ -96,14 +117,14 @@ export function LeadForm({
           </label>
           <label className="flex items-start gap-2 text-xs leading-5 text-slate-600">
             <input name="consent" required type="checkbox" className="mt-1" />
-            <span>I agree to receive the requested EveryMCP resource and transactional follow-up for this request.</span>
+            <span>I agree to receive transactional follow-up about this inquiry.</span>
           </label>
           <button type="submit" disabled={status === "submitting"} className="inline-flex rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition hover:bg-sky disabled:cursor-not-allowed disabled:opacity-60">
             {status === "submitting" ? "Saving request…" : submitLabel}
           </button>
-          {status === "error" && error ? <p className="text-sm font-medium text-red-700" aria-live="polite">{error}</p> : null}
         </form>
       )}
+      {error && <p className="text-sm font-medium text-red-700" role="alert">{error}</p>}
     </section>
   );
 }

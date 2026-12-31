@@ -40,13 +40,15 @@ export default function SponsorPage() {
         <article id="sponsor-inquiry" className="rounded-3xl border border-border bg-background p-6 shadow-soft sm:p-8">
           <h2 className="text-2xl font-extrabold tracking-tight">Sponsor inquiry</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            Share the proposed page, buyer use case and preferred dates to request the catalog methodology. Booking requires a separate agreement.
+            For a business inquiry, use the contact details on the{" "}
+            <a href="https://taidurden.com/ventures/everymcp/" referrerPolicy="no-referrer" className="text-primary underline underline-offset-4">EveryMCP owner page</a>.
+            Include the page, developer use case and preferred dates from your brief. Booking requires a separate agreement.
           </p>
           <LeadForm
             className="mt-6"
             intent="sponsor"
             messagePlaceholder="Which page fits your product, what decision does it support, and when would you like the placement to run?"
-            submitLabel="Request methodology and share proposal"
+            submitLabel="Share sponsorship proposal"
             successMessage="Your inquiry was saved."
           />
         </article>

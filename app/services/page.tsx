@@ -17,10 +17,10 @@ export default function ServicesPage() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Enterprise consulting</p>
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight">Complex MCP requirements?</h1>
           <p className="mt-4 text-sm leading-7 text-muted-foreground">
-            Start with the free planner and source documentation. If your enterprise workflow needs a separate discussion, share your context through the inquiry form.
+            Start with the free planner and source documentation. For an enterprise inquiry, describe the workflow, systems involved and implementation constraints.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted-foreground">
-            Consulting availability, scope, timing, and any engagement terms require separate confirmation. Submitting context does not book implementation or a consultation.
+            Consulting availability, scope, timing and terms require separate confirmation.
           </p>
           <Button asChild variant="outline" className="mt-6 h-auto whitespace-normal py-3"><Link href="/plan">Build a free starting stack</Link></Button>
           <p className="mt-6 text-sm text-muted-foreground"><Link href="#implementation-inquiry" className="text-primary underline underline-offset-4">Share enterprise consulting context</Link></p>
@@ -28,9 +28,10 @@ export default function ServicesPage() {
         <article id="implementation-inquiry" className="rounded-3xl border border-border bg-background p-6 shadow-soft sm:p-8">
           <h2 className="text-2xl font-extrabold">Share your context</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            This form requests the existing catalog methodology resource and records your context when online capture is available.
+            For a business inquiry, use the contact details on the{" "}
+            <a href="https://taidurden.com/ventures/everymcp/" referrerPolicy="no-referrer" className="text-primary underline underline-offset-4">EveryMCP owner page</a>.
           </p>
-          <LeadForm className="mt-6" intent="implementation" messagePlaceholder="What complex enterprise MCP requirement are you evaluating?" submitLabel="Request the resource and share context" />
+          <LeadForm className="mt-6" intent="implementation" messagePlaceholder="What complex enterprise MCP requirement are you evaluating?" submitLabel="Share consulting context" />
         </article>
       </div>
     </section>

@@ -272,3 +272,7 @@ Prepared a filled hypothetical research/default boundary sample in the actual pa
 ## December 31, 2026 · Open the free methodology and show inquiry fields only when capture is configured
 
 Give developers the methodology directly. A sponsor can take a prepared brief to the existing business contact. Consulting inquiries use the same owner page. The site asks for personal details only when the provider is configured. An unclear acknowledgment offers a retry with the same details.
+
+## 2026-12-31 · Development Tools sponsor decision
+
+A tool vendor can choose one of three developer tasks, preview a labeled placement and download the selected page, job, decision and copy as a Markdown brief. The break-even calculation rounds up to whole customers and qualified leads using the $500 starting price. Margin and conversion assumptions stay in the tab. The catalog filters now fit a 320-pixel screen.

@@ -173,3 +173,9 @@ Email confirmation codes provide first-time onboarding and sign-in through one f
 A dedicated NOINHERIT role is insufficient when PUBLIC grants expose other-product relations. Every receipt transaction must deny external effective table/column/sequence access, external schema CREATE, role memberships and callable user SECURITY DEFINER routines before reading/writing receipts. The app does not repair ACLs. Current shared Sprinter Website candidate fails; actual isolated login/database proof remains required. Return-page metadata reports status without assuming checkout completion.
 
 Checkout request admission (2026-10-23): maximum2048rawbytes and3seconds to complete JSON, before binding/account/store/provider work. Malformed, oversized, stalled and invalid UTF-8 requests refuse400. Existing authenticated valid checkout contract is unchanged.
+
+## 2026-12-31 · Development Tools sponsor decision
+
+A tool vendor can choose one of three developer tasks, preview a labeled placement and download the selected page, job, decision and copy as a Markdown brief. The break-even calculation rounds up to whole customers and qualified leads using the $500 starting price. Margin and conversion assumptions stay in the tab. The catalog filters now fit a 320-pixel screen.
+
+Keep the generic brief available. Sponsorship never influences the ranking or promises traffic. No checkout or lead capture settings changed.

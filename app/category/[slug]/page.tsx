@@ -44,6 +44,15 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
       <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">{category.blurb}</p>
       <p className="mt-2 text-sm font-semibold text-slate-700">{servers.length} servers in this category</p>
 
+      {category.slug === "development-tools" && (
+        <p className="mt-4 text-sm">
+          Building a tool for developers?{" "}
+          <Link href="/sponsor#development-tools" className="font-semibold text-primary underline underline-offset-4">
+            Preview a Development Tools sponsorship from $500 and check your break-even point
+          </Link>
+        </p>
+      )}
+
       {category.slug === "databases" && (
         <Button asChild variant="outline" className="mt-4 h-auto whitespace-normal">
           <Link href="/blog/mcp-servers-for-database-access#selection-checklist">

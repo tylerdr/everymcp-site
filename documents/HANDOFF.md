@@ -1,3 +1,13 @@
+## 2026-12-31 · Development Tools sponsor decision
+
+A tool vendor can choose one of three developer tasks, preview a labeled placement and download the selected page, job, decision and copy as a Markdown brief. The break-even calculation rounds up to whole customers and qualified leads using the $500 starting price. Margin and conversion assumptions stay in the tab. The catalog filters now fit a 320-pixel screen.
+
+The production build, lint, TypeScript, 193 existing tests and 18 scenarios for the new tool passed locally. Keyboard tests downloaded twelve briefs across 320, 390, 768 and 1280 pixels. The browser sent no requests containing the financial inputs.
+
+Keep the generic brief available. Sponsorship never influences the ranking or promises traffic. No checkout or lead capture settings changed.
+
+Verify the deployed category link and download. Count only a received inquiry with a specific page and dates. Confirm inventory, copy, dates, price and delivery terms before any booking.
+
 ## December 31, 2026 · Open the free methodology and show inquiry fields only when capture is configured
 
 Give developers the methodology directly. A sponsor can take a prepared brief to the existing business contact. Consulting inquiries use the same owner page. The site asks for personal details only when the provider is configured. An unclear acknowledgment offers a retry with the same details.

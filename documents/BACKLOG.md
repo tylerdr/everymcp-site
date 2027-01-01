@@ -1,3 +1,8 @@
+## 2026-12-31 · Development Tools sponsor decision
+
+- [x] Development Tools sponsor decision
+- [ ] Verify the deployed category link and download. Count only a received inquiry with a specific page and dates. Confirm inventory, copy, dates, price and delivery terms before any booking.
+
 ## December 31, 2026 · Open the free methodology and show inquiry fields only when capture is configured
 
 - [x] Open the free methodology and show inquiry fields only when capture is configured

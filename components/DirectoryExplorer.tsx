@@ -37,18 +37,18 @@ export function DirectoryExplorer({ initialQuery = "", presetCategory }: Directo
   return (
     <section className="space-y-6">
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
-        <div className="grid gap-3 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search name, description, tags"
-            className="rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none ring-sky focus:border-sky focus:ring-2"
+            className="w-full min-w-0 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none ring-sky focus:border-sky focus:ring-2"
           />
 
           <select
             value={category}
             onChange={(event) => setCategory(event.target.value)}
-            className="rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none ring-sky focus:border-sky focus:ring-2"
+            className="w-full min-w-0 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none ring-sky focus:border-sky focus:ring-2"
           >
             <option value="all">All categories</option>
             {categories.map((item) => (
@@ -61,7 +61,7 @@ export function DirectoryExplorer({ initialQuery = "", presetCategory }: Directo
           <select
             value={useCase}
             onChange={(event) => setUseCase(event.target.value)}
-            className="rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none ring-sky focus:border-sky focus:ring-2"
+            className="w-full min-w-0 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none ring-sky focus:border-sky focus:ring-2"
           >
             <option value="all">All use cases</option>
             {allUseCases.map((item) => (
@@ -74,7 +74,7 @@ export function DirectoryExplorer({ initialQuery = "", presetCategory }: Directo
           <select
             value={platform}
             onChange={(event) => setPlatform(event.target.value)}
-            className="rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none ring-sky focus:border-sky focus:ring-2"
+            className="w-full min-w-0 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none ring-sky focus:border-sky focus:ring-2"
           >
             <option value="all">All platforms</option>
             {allPlatforms.map((item) => (

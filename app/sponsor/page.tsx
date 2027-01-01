@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LeadForm } from "@/components/LeadForm";
+import { SponsorPreview } from "@/components/SponsorPreview";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -10,9 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default function SponsorPage() {
+  const brief = readFileSync(join(process.cwd(), "public/samples/directory-sponsor-brief.md"), "utf8");
+
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pb-16 pt-12 text-foreground sm:px-6">
-      <div className="grid items-start gap-8 lg:grid-cols-[1.1fr_1fr]">
+      <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.1fr]">
         <article className="rounded-3xl border border-border bg-background p-6 shadow-soft sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Directory sponsorship</p>
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight">Propose a sponsored placement</h1>
@@ -31,12 +36,13 @@ export default function SponsorPage() {
           <Button asChild className="mt-5 h-auto whitespace-normal py-3">
             <a href="/samples/directory-sponsor-brief.md" download>Download the sponsor brief (Markdown)</a>
           </Button>
-          <p className="mt-2 text-sm text-muted-foreground">Fill it out offline to prepare your proposal.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Fill out this blank template offline for any category or comparison.</p>
           <p className="mt-6 text-sm text-muted-foreground">
             For enterprise implementation questions,{" "}
             <Link href="/services" className="text-primary underline underline-offset-4">share consulting context</Link>.
           </p>
         </article>
+        <SponsorPreview template={brief} />
         <article id="sponsor-inquiry" className="rounded-3xl border border-border bg-background p-6 shadow-soft sm:p-8">
           <h2 className="text-2xl font-extrabold tracking-tight">Sponsor inquiry</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
